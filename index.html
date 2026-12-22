@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudeep Travels & Holidays | Your Journey, Crafted Since 1997</title>
+  <meta name="description" content="Trusted travel agency in Bhawarkua, Indore since 1997. Customized domestic tours, honeymoon packages, car rentals, and e-ticketing." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skybrand: {
+              DEFAULT: '#0EA5E9',
+              dark: '#0284C7',
+              light: '#E0F2FE',
+              soft: '#F0F9FF'
+            },
+            sunaccent: {
+              DEFAULT: '#FACC15',
+              light: '#FEF08A',
+              soft: '#FEFCE8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle custom utilities while keeping flat clean design */
+    .flat-card {
+      border: 1px solid #E2E8F0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .flat-card:hover {
+      border-color: #0EA5E9;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-sunaccent-light selection:text-slate-900">
+
+  <!-- ==========================================
+       1. STICKY NAVBAR
+  =========================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-skybrand text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+            <!-- Minimalist Airplane/Compass Vector Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-slate-900 text-lg leading-tight tracking-tight">Sudeep Travels</span>
+            <span class="text-xs font-medium text-skybrand uppercase tracking-wider">&amp; Holidays • Est. 1997</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#destinations" class="hover:text-skybrand transition-colors">Destinations</a>
+          <a href="#services" class="hover:text-skybrand transition-colors">Services</a>
+          <a href="#about" class="hover:text-skybrand transition-colors">About</a>
+          <a href="#reviews" class="hover:text-skybrand transition-colors">Reviews</a>
+          <a href="#contact" class="hover:text-skybrand transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop WhatsApp CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/917999994191?text=Hello%20Sudeep%20Travels%20%26%20Holidays!%20I%20would%20like%20to%20enquire%20about%20a%20trip." 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            WhatsApp Us
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-5 space-y-2">
+      <a href="#destinations" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-skybrand-soft hover:text-skybrand">Destinations</a>
+      <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-skybrand-soft hover:text-skybrand">Services</a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-skybrand-soft hover:text-skybrand">About</a>
+      <a href="#reviews" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-skybrand-soft hover:text-skybrand">Reviews</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-skybrand-soft hover:text-skybrand">Contact</a>
+      <a href="https://wa.me/917999994191?text=Hello%20Sudeep%20Travels%20%26%20Holidays!%20I%20would%20like%20to%20enquire%20about%20a%20trip." 
+         target="_blank" 
+         rel="noopener noreferrer"
+         class="mt-3 flex items-center justify-center gap-2 bg-skybrand text-white font-semibold px-5 py-3 rounded-full w-full">
+        WhatsApp Us
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         2. HERO SECTION
+    =========================================== -->
+    <section class="relative bg-gradient-to-b from-skybrand-soft via-white to-white overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <!-- Decorative flat background shapes -->
+      <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-sunaccent-light/50 pointer-events-none"></div>
+      <div class="absolute bottom-10 left-0 -ml-20 w-64 h-64 rounded-full bg-skybrand-light/50 pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Text Column -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <!-- Trust Badge -->
+            <div class="inline-flex items-center gap-2 bg-sunaccent-soft border border-sunaccent/60 text-slate-800 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
+              <span class="flex items-center text-amber-500">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </span>
+              <span>4.8 ★ (36 Reviews on Google)</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-600 font-medium">Indore's Trusted Agency</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-6">
+              Your Journey, <br class="hidden sm:block" />
+              Crafted Since <span class="relative inline-block">
+                <span class="relative z-10 text-skybrand">1997</span>
+                <span class="absolute bottom-1 left-0 w-full h-3 bg-sunaccent-light -z-0 rounded-sm"></span>
+              </span>
+            </h1>
+
+            <p class="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Discover effortless travel with customized domestic tours, unforgettable honeymoon packages, reliable car rentals, and fast e-ticketing — thoughtfully arranged from our office in <strong>Bhawarkua, Indore</strong>.
+            </p>
+
+            <!-- Hero Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#destinations" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-colors">
+                Explore Packages
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sunaccent-light hover:bg-sunaccent text-slate-900 font-semibold px-7 py-3.5 rounded-full transition-colors">
+                Plan Your Trip
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Grid (Flat Clean Image Cards) -->
+          <div class="lg:col-span-5">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-4">
+                <div class="rounded-2xl overflow-hidden border border-slate-100 bg-slate-50 aspect-[4/5]">
+                  <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80" 
+                       onerror="this.src='https://placehold.co/600x750/E0F2FE/0284C7?text=Kerala+Backwaters'" 
+                       alt="Kerala Backwaters" class="w-full h-full object-cover" />
+                </div>
+                <div class="rounded-2xl bg-skybrand text-white p-4 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-xl leading-none">25+ Yrs</div>
+                    <div class="text-xs text-sky-100 mt-0.5">Travel Expertise</div>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-4 pt-6">
+                <div class="rounded-2xl bg-sunaccent-soft border border-sunaccent/60 p-4 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-sunaccent-light text-slate-900 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-base leading-none text-slate-900">100% Custom</div>
+                    <div class="text-xs text-slate-600 mt-0.5">Tailored Itineraries</div>
+                  </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-slate-100 bg-slate-50 aspect-[4/5]">
+                  <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=600&q=80" 
+                       onerror="this.src='https://placehold.co/600x750/FEF08A/854D0E?text=Royal+Rajasthan'" 
+                       alt="Rajasthan Palace" class="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. FEATURED TOUR PACKAGES (NO PRICES)
+    =========================================== -->
+    <section id="destinations" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block bg-skybrand-soft text-skybrand font-semibold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Handpicked Destinations
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
+            Featured Tour Packages
+          </h2>
+          <p class="text-slate-600">
+            Every itinerary is customized to your pace, comfort, and travel dates. Reach out on WhatsApp for tailored plans and availability.
+          </p>
+        </div>
+
+        <!-- Packages Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 1. Rejuvenating Kerala Tour -->
+          <article class="flat-card rounded-2xl bg-white overflow-hidden flex flex-col">
+            <div class="relative h-52 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80" 
+                   onerror="this.src='https://placehold.co/800x500/E0F2FE/0284C7?text=Rejuvenating+Kerala'" 
+                   alt="Rejuvenating Kerala Tour" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-sunaccent-light text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                9 Nights / 10 Days
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Rejuvenating Kerala Tour</h3>
+              <p class="text-slate-600 text-sm mb-4">
+                Experience lush green hills, serene backwaters, and tranquil beaches across God's Own Country.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Munnar</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Thekkady</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Kumarakom</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Alleppey</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Kovalam</span>
+              </div>
+              <a href="https://wa.me/917999994191?text=Hello!%20I%20would%20like%20to%20enquire%20about%20the%20Rejuvenating%20Kerala%20Tour%20(9N%2F10D)." 
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition-colors">
+                Enquire Now
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Golden Rajasthan Tour -->
+          <article class="flat-card rounded-2xl bg-white overflow-hidden flex flex-col">
+            <div class="relative h-52 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" 
+                   onerror="this.src='https://placehold.co/800x500/FEF08A/854D0E?text=Golden+Rajasthan'" 
+                   alt="Golden Rajasthan Tour" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-sunaccent-light text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                Royal Heritage
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Golden Rajasthan Tour</h3>
+              <p class="text-slate-600 text-sm mb-4">
+                Immerse yourself in heritage forts, royal palaces, vibrant bazaars, and unforgettable desert experiences.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Heritage Forts</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Royal Palaces</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Desert Safari</span>
+              </div>
+              <a href="https://wa.me/917999994191?text=Hello!%20I%20would%20like%20to%20enquire%20about%20the%20Golden%20Rajasthan%20Tour." 
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition-colors">
+                Enquire Now
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Rameshwaram & Kovalam Tour -->
+          <article class="flat-card rounded-2xl bg-white overflow-hidden flex flex-col">
+            <div class="relative h-52 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80" 
+                   onerror="this.src='https://placehold.co/800x500/E0F2FE/0284C7?text=Rameshwaram+%26+Kovalam'" 
+                   alt="Rameshwaram & Kovalam Tour" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-sunaccent-light text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                Spiritual &amp; Coastal
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Rameshwaram &amp; Kovalam Tour</h3>
+              <p class="text-slate-600 text-sm mb-4">
+                A harmonious blend of sacred ancient temples and serene coastal retreats along India's southern tip.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Sacred Temples</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Coastal Retreats</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Family Friendly</span>
+              </div>
+              <a href="https://wa.me/917999994191?text=Hello!%20I%20would%20like%20to%20enquire%20about%20the%20Rameshwaram%20%26%20Kovalam%20Tour." 
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition-colors">
+                Enquire Now
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Gujarat Heritage & Spiritual Tour -->
+          <article class="flat-card rounded-2xl bg-white overflow-hidden flex flex-col">
+            <div class="relative h-52 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1623060728141-6f36f73726c4?auto=format&fit=crop&w=800&q=80" 
+                   onerror="this.src='https://placehold.co/800x500/FEF08A/854D0E?text=Gujarat+Heritage'" 
+                   alt="Gujarat Heritage & Spiritual Tour" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-sunaccent-light text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                Culture &amp; Faith
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Gujarat Heritage &amp; Spiritual Tour</h3>
+              <p class="text-slate-600 text-sm mb-4">
+                Explore revered pilgrimage sites, architectural marvels, rich traditions, and vibrant Gujrati hospitality.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Sacred Temples</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Heritage Sites</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Custom Pace</span>
+              </div>
+              <a href="https://wa.me/917999994191?text=Hello!%20I%20would%20like%20to%20enquire%20about%20the%20Gujarat%20Heritage%20%26%20Spiritual%20Tour." 
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition-colors">
+                Enquire Now
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Uttarakhand Hill & Pilgrimage Tour -->
+          <article class="flat-card rounded-2xl bg-white overflow-hidden flex flex-col">
+            <div class="relative h-52 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" 
+                   onerror="this.src='https://placehold.co/800x500/E0F2FE/0284C7?text=Uttarakhand+Hills'" 
+                   alt="Uttarakhand Hill & Pilgrimage Tour" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-sunaccent-light text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                Himalayan Escape
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Uttarakhand Hill &amp; Pilgrimage Tour</h3>
+              <p class="text-slate-600 text-sm mb-4">
+                Breathe in crisp mountain air across serene Himalayan hill stations and revered spiritual sanctuaries.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Hill Stations</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Pilgrimage</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Scenic Views</span>
+              </div>
+              <a href="https://wa.me/917999994191?text=Hello!%20I%20would%20like%20to%20enquire%20about%20the%20Uttarakhand%20Hill%20%26%20Pilgrimage%20Tour." 
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition-colors">
+                Enquire Now
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Special Monsoon MP Tours -->
+          <article class="flat-card rounded-2xl bg-white overflow-hidden flex flex-col">
+            <div class="relative h-52 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" 
+                   onerror="this.src='https://placehold.co/800x500/E0F2FE/0284C7?text=Monsoon+MP+Tours'" 
+                   alt="Special Monsoon MP Tours" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-sunaccent-light text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                Seasonal Special
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Special Monsoon MP Tours</h3>
+              <p class="text-slate-600 text-sm mb-4">
+                Curated Madhya Pradesh escapes featuring misty waterfalls, lush green plateaus, and heritage getaways.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Madhya Pradesh</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Weekend Escapes</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-2.5 py-1 rounded-md">Nature Trails</span>
+              </div>
+              <a href="https://wa.me/917999994191?text=Hello!%20I%20would%20like%20to%20enquire%20about%20the%20Special%20Monsoon%20MP%20Tours." 
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition-colors">
+                Enquire Now
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Goa Getaways (Centered on desktop last row) -->
+          <article class="flat-card rounded-2xl bg-white overflow-hidden flex flex-col md:col-span-2 lg:col-span-3 lg:flex-row">
+            <div class="relative h-56 lg:h-auto lg:w-2/5 bg-slate-100 shrink-0">
+              <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" 
+                   onerror="this.src='https://placehold.co/900x600/FEF08A/854D0E?text=Goa+Getaways'" 
+                   alt="Goa Getaways" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-sunaccent-light text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                Popular Beach Escape
+              </span>
+            </div>
+            <div class="p-6 lg:p-8 flex flex-col justify-center flex-1">
+              <h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Goa Getaways</h3>
+              <p class="text-slate-600 mb-4 max-w-2xl">
+                Sun-soaked beaches, laid-back coastal charm, and handpicked boutique accommodation including <strong>Casa De Goa</strong> stays. Ideal for couples, families, and group holidays.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-3 py-1 rounded-md">Casa De Goa Stays</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-3 py-1 rounded-md">Honeymoon &amp; Groups</span>
+                <span class="text-xs font-medium bg-skybrand-soft text-skybrand-dark px-3 py-1 rounded-md">Beach Leisure</span>
+              </div>
+              <div>
+                <a href="https://wa.me/917999994191?text=Hello!%20I%20would%20like%20to%20enquire%20about%20Goa%20Getaways%20(including%20Casa%20De%20Goa%20stays)." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white text-sm font-semibold px-7 py-3 rounded-xl transition-colors">
+                  Enquire Now
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. SERVICES SECTION (3-COLUMN GRID)
+    =========================================== -->
+    <section id="services" class="py-16 lg:py-24 bg-skybrand-soft/60 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block bg-sunaccent-light text-slate-900 font-semibold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Complete Travel Solutions
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
+            Our Core Services
+          </h2>
+          <p class="text-slate-600">
+            From planning a dream vacation to booking your everyday tickets and vehicles, everything is handled under one roof.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Service 1: Tour Packages -->
+          <div class="flat-card bg-white rounded-2xl p-8">
+            <div class="w-12 h-12 rounded-xl bg-skybrand-soft text-skybrand flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Tour Packages</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Thoughtfully curated Individual, Group, Honeymoon &amp; Wildlife Tours across India tailored to your schedule and preferences.
+            </p>
+          </div>
+
+          <!-- Service 2: Car Rental Services -->
+          <div class="flat-card bg-white rounded-2xl p-8">
+            <div class="w-12 h-12 rounded-xl bg-sunaccent-soft text-amber-600 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+                <circle cx="6.5" cy="16.5" r="2.5"></circle>
+                <circle cx="16.5" cy="16.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Car Rental Services</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Comfortable, well-maintained, and reliable vehicles with experienced drivers for local Indore sightseeing and outstation travel.
+            </p>
+          </div>
+
+          <!-- Service 3: E-Ticketing -->
+          <div class="flat-card bg-white rounded-2xl p-8">
+            <div class="w-12 h-12 rounded-xl bg-skybrand-soft text-skybrand flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                <path d="M13 5v2"></path>
+                <path d="M13 17v2"></path>
+                <path d="M13 11v2"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">E-Ticketing</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Hassle-free booking assistance for Air Tickets, Railway Tickets &amp; Bus Tickets with prompt confirmation and dedicated support.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. WHY CHOOSE US / ABOUT & REVIEWS
+    =========================================== -->
+    <section id="about" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- About Text -->
+          <div class="lg:col-span-6">
+            <span class="inline-block bg-skybrand-soft text-skybrand font-semibold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              About Sudeep Travels &amp; Holidays
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-5">
+              25+ Years of Crafting Memorable Journeys
+            </h2>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Established in <strong>1997</strong> in Indore, Sudeep Travels &amp; Holidays has been a trusted name for families, couples, and corporate travelers alike. We believe every journey should be smooth, well-planned, and completely stress-free.
+            </p>
+            <ul class="space-y-3.5 text-slate-700 text-sm sm:text-base">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-sunaccent-light text-slate-900 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><strong>Personalized Itineraries:</strong> Custom-built plans around your travel dates and comfort.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-sunaccent-light text-slate-900 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><strong>Dedicated Support:</strong> Real people in Indore ready to assist before and during your trip.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-sunaccent-light text-slate-900 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><strong>Trusted Legacy:</strong> Serving Indore travelers reliably since 1997 with a 4.8/5 Google rating.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Stats & Google Reviews Anchor -->
+          <div id="reviews" class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-skybrand-soft border border-skybrand/20 p-6 text-center">
+                <div class="font-display text-3xl sm:text-4xl font-extrabold text-skybrand mb-1">1997</div>
+                <div class="text-sm font-medium text-slate-700">Established Year</div>
+              </div>
+              <div class="rounded-2xl bg-sunaccent-soft border border-sunaccent/50 p-6 text-center">
+                <div class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1">25+</div>
+                <div class="text-sm font-medium text-slate-700">Years Expertise</div>
+              </div>
+              <div class="col-span-2 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-1 text-amber-400 mb-2 justify-center sm:justify-start">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  </div>
+                  <div class="font-display font-bold text-xl text-slate-900 text-center sm:text-left">4.8 / 5 Rating on Google</div>
+                  <p class="text-sm text-slate-600 text-center sm:text-left">Based on 36 verified reviews from our happy travelers.</p>
+                </div>
+                <a href="https://wa.me/917999994191?text=Hello%20Sudeep%20Travels%20%26%20Holidays!%20I%20saw%20your%20great%20reviews%20and%20want%20to%20plan%20a%20trip." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+                  Talk to Us
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. CONTACT & LOCATION SECTION
+    =========================================== -->
+    <section id="contact" class="py-16 lg:py-24 bg-skybrand-soft/40 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block bg-sunaccent-light text-slate-900 font-semibold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Visit or Message Us
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
+            Contact &amp; Location
+          </h2>
+          <p class="text-slate-600">
+            Drop by our Bhawarkua office in Indore or send a quick enquiry directly to our WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left: Contact Details Card -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+            
+            <!-- Address -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-skybrand-soft text-skybrand flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-slate-900 mb-1">Office Address</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Vinayak Empire, 9-10, Bhawarkua Main Rd, Professor Colony, Indore, Madhya Pradesh 452001
+                </p>
+              </div>
+            </div>
+
+            <!-- Phone & WhatsApp -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-sunaccent-soft text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-slate-900 mb-1">Phone &amp; WhatsApp</h3>
+                <div class="flex flex-wrap items-center gap-3 mt-1">
+                  <a href="tel:07999994191" class="text-sm font-semibold text-skybrand hover:text-skybrand-dark underline-offset-2 hover:underline">
+                    079999 94191
+                  </a>
+                  <span class="text-slate-300">|</span>
+                  <a href="https://wa.me/917999994191" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 underline-offset-2 hover:underline">
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-skybrand-soft text-skybrand flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-slate-900 mb-1">Opening Hours</h3>
+                <p class="text-sm text-slate-600">Monday – Saturday: 10:00 AM – 8:00 PM</p>
+                <p class="text-sm text-slate-500">Sunday: Closed</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Quick Enquiry Form -> Opens Pre-filled WhatsApp -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Quick Trip Enquiry</h3>
+            <p class="text-sm text-slate-600 mb-6">Fill in your details below and we'll open a pre-filled WhatsApp message to our team.</p>
+
+            <form id="enquiry-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-slate-700 mb-1.5">Your Name</label>
+                  <input type="text" id="name" required placeholder="e.g., Rahul Sharma"
+                         class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-skybrand focus:ring-2 focus:ring-skybrand/20" />
+                </div>
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-slate-700 mb-1.5">Phone Number</label>
+                  <input type="tel" id="phone" required placeholder="e.g., 98765 43210"
+                         class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-skybrand focus:ring-2 focus:ring-skybrand/20" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="service" class="block text-sm font-medium text-slate-700 mb-1.5">Service / Package</label>
+                  <select id="service"
+                          class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:border-skybrand focus:ring-2 focus:ring-skybrand/20">
+                    <option value="Rejuvenating Kerala Tour">Rejuvenating Kerala Tour</option>
+                    <option value="Golden Rajasthan Tour">Golden Rajasthan Tour</option>
+                    <option value="Rameshwaram & Kovalam Tour">Rameshwaram &amp; Kovalam Tour</option>
+                    <option value="Gujarat Heritage & Spiritual Tour">Gujarat Heritage &amp; Spiritual Tour</option>
+                    <option value="Uttarakhand Hill & Pilgrimage Tour">Uttarakhand Hill &amp; Pilgrimage Tour</option>
+                    <option value="Special Monsoon MP Tours">Special Monsoon MP Tours</option>
+                    <option value="Goa Getaways">Goa Getaways (Casa De Goa)</option>
+                    <option value="Car Rental Services">Car Rental Services</option>
+                    <option value="E-Ticketing (Air / Rail / Bus)">E-Ticketing (Air / Rail / Bus)</option>
+                    <option value="Custom Tour Package">Custom Tour Package</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="travelDate" class="block text-sm font-medium text-slate-700 mb-1.5">Preferred Month / Date</label>
+                  <input type="text" id="travelDate" placeholder="e.g., Next Month / Nov 2026"
+                         class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-skybrand focus:ring-2 focus:ring-skybrand/20" />
+                </div>
+              </div>
+
+              <div>
+                <label for="notes" class="block text-sm font-medium text-slate-700 mb-1.5">Additional Details (Optional)</label>
+                <textarea id="notes" rows="3" placeholder="Number of travelers, hotel preferences, or any special requests..."
+                          class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-skybrand focus:ring-2 focus:ring-skybrand/20"></textarea>
+              </div>
+
+              <button type="submit"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-skybrand hover:bg-skybrand-dark text-white font-semibold px-8 py-3.5 rounded-xl transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                Send Enquiry on WhatsApp
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       7. CLEAN FOOTER
+  =========================================== -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+      <div class="font-medium text-slate-800">
+        &copy; 2026 Sudeep Travels &amp; Holidays, Indore
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#destinations" class="hover:text-skybrand transition-colors">Destinations</a>
+        <a href="#services" class="hover:text-skybrand transition-colors">Services</a>
+        <a href="#contact" class="hover:text-skybrand transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Quick Enquiry Form -> WhatsApp Pre-filled Message
+    const enquiryForm = document.getElementById('enquiry-form');
+    if (enquiryForm) {
+      enquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const service = document.getElementById('service').value;
+        const travelDate = document.getElementById('travelDate').value.trim();
+        const notes = document.getElementById('notes').value.trim();
+
+        let message = `Hello Sudeep Travels & Holidays!\n\nI would like to make an enquiry:\n`;
+        message += `• Name: ${name}\n`;
+        message += `• Phone: ${phone}\n`;
+        message += `• Service/Package: ${service}\n`;
+        if (travelDate) message += `• Preferred Date: ${travelDate}\n`;
+        if (notes) message += `• Details: ${notes}\n`;
+
+        const whatsappUrl = `https://wa.me/917999994191?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+  </script>
+</body>
+</html>
